@@ -22,15 +22,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// Routes
-app.use('/', authRoutes);
-app.use('/bookings', bookingsRoutes);
-app.use('/classes', classesRoutes);
-app.use('/teams', teamsRoutes);
-app.use('/coach', coachRoutes);
-app.use('/schedule', scheduleRoutes);
-
-// API Documentation
+// API Documentation (root)
 app.get('/', (req, res) => {
     res.json({
         status: 'success',
@@ -42,6 +34,14 @@ app.get('/', (req, res) => {
         }
     });
 });
+
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/bookings', bookingsRoutes);
+app.use('/api/classes', classesRoutes);
+app.use('/api/teams', teamsRoutes);
+app.use('/api/coach', coachRoutes);
+app.use('/api/schedule', scheduleRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
